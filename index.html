@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Ôn Thi Trắc Nghiệm</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Cấu hình và tải MathJax để render công thức toán học -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Hệ Thống Ôn Thi Trắc Nghiệm</h1>
+        
+        <div id="settings-container" style="margin-bottom: 20px; text-align: center; background: #f9f9f9; padding: 10px; border-radius: 8px;">
+            <label style="cursor: pointer; margin-right: 15px;">
+                <input type="checkbox" id="shuffle-questions" checked> Xáo trộn thứ tự câu hỏi
+            </label>
+            <label style="cursor: pointer; margin-right: 15px;">
+                <input type="checkbox" id="shuffle-options" checked> Xáo trộn đáp án
+            </label>
+            <label style="cursor: pointer; color: #d32f2f; font-weight: bold;">
+                <input type="checkbox" id="always-a"> Đáp án luôn là A
+            </label>
+        </div>
+
+        <div id="menu-container">
+            <p>Đang tìm kiếm dữ liệu đề thi...</p>
+        </div>
+
+        <div id="quiz-container" class="hidden">
+            <h2 id="quiz-title"></h2>
+            
+            <div id="questions-area"></div>
+            
+            <div class="actions">
+                <button id="btn-submit" onclick="submitQuiz()">Nộp bài</button>
+                <button id="btn-back" onclick="backToMenu()" class="btn-secondary">Quay lại Menu</button>
+            </div>
+            
+            <div id="result-area" class="hidden"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
